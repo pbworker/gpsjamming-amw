@@ -1,0 +1,368 @@
+import os
+import io
+import time
+import numpy as np
+import pandas as pd
+import folium
+from folium.plugins import HeatMap
+from selenium import webdriver
+from selenium.webdr        HeatMap(
+            heat_data,
+            min_opacity=0.1,     # Much lower constant opacity
+            max_opacity=0.1,     # Same as min for uniform appearance
+            radius=45,          # Keep radius for uniform coverage
+            blur=15,           # Keep blur for smooth appearance
+            gradient={
+                0.0: 'rgba(0,0,0,0)',          # Transparent for no activity
+                0.3: 'rgba(255,0,0,0.1)',      # Very light red
+                0.5: 'rgba(255,0,0,0.1)',      # Keep same light color
+                0.7: 'rgba(255,0,0,0.1)',      # Keep same light color
+                1.0: 'rgba(255,0,0,0.1)'       # Keep same light color
+            }ptions import Options
+from PIL import Image
+from scipy.stats import gaussian_kde
+import requests
+from typing import List, Dict, Tuple, Optional
+import logging
+
+# Configure logging
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+
+# === CONFIGURATION ===
+class Config:
+    # Project directory path
+    PROJECT_DIR: str = os.path.dirname(os.path.abspath(__file__))
+    
+    # Coordinates and settings
+    LAT: float = 54.5168
+    LON: float = 18.5419
+    DIST_KM: int = 30      # Search radius for aircraft data
+    HEATMAP_RADIUS_KM: float = 15.0  # 15km radius for jamming area
+    MAX_RADIUS_KM: float = 370.4    # Maximum allowed radius
+    
+    # File paths with absolute paths
+    MAP_HTML: str = os.path.join(PROJECT_DIR, "jammer_map.html")
+    MAP_PNG: str = os.path.join(PROJECT_DIR, "jammer_map.png")
+    WORLD_FILE: str = os.path.join(PROJECT_DIR, "jammer_map.wld")
+    
+    # Map settings
+    ZOOM_START: int = 7
+    
+    # Jamming area radius (in kilometers)
+    HEATMAP_RADIUS_KM: float = 15.0  # Changed to 15km radius for jamming area
+    
+    # Image dimensions for imgkap compatibility
+    # These dimensions are required by imgkap and should not be changed
+    IMGKAP_WIDTH: int = 1120   # Required width for imgkap
+    IMGKAP_HEIGHT: int = 965   # Required height for imgkap
+    
+    # Browser window dimensions - slightly larger to ensure proper rendering
+    WIDTH_PX: int = IMGKAP_WIDTH + 16    # Add padding for scrollbars/borders
+    HEIGHT_PX: int = IMGKAP_HEIGHT + 14  # Add padding for header/borders
+
+    @classmethod
+    def get_api_url(cls) -> str:
+        return f"https://opendata.adsb.fi/api/v2/lat/{cls.LAT}/lon/{cls.LON}/dist/{cls.DIST_KM}"
+
+def haversine(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """Calculate the great circle distance between two points on the earth."""
+    R = 6371.0  # Earth's radius in kilometers
+    phi1, phi2 = np.radians(lat1), np.radians(lat2)
+    dphi = np.radians(lat2 - lat1)
+    dlambda = np.radians(lon2 - lon1)
+    a = np.sin(dphi/2.0)**2 + np.cos(phi1)*np.cos(phi2)*np.sin(dlambda/2.0)**2
+    return 2 * R * np.arcsin(np.sqrt(a))
+
+def fetch_aircraft_data() -> Tuple[List[Dict], List[Dict]]:
+    """Fetch and process aircraft data from the API."""
+    try:
+        response = requests.get(Config.get_api_url(), timeout=10)
+        response.raise_for_status()
+        data = response.json()
+        
+        if "aircraft" not in data or not data["aircraft"]:
+            logging.info("No aircraft found.")
+            return [], []
+
+        df = pd.DataFrame(data["aircraft"])
+        required = ["hex", "flight", "lat", "lon", "nic", "nac_p"]
+        df = df[[f for f in required if f in df.columns]].dropna(subset=["lat", "lon", "nic", "nac_p"])
+
+        confirmed_jamming, anomalies, suspect_nac = [], [], []
+        for _, row in df.iterrows():
+            if row["nic"] == 0 and row["nac_p"] == 0:
+                confirmed_jamming.append(row)  # Definite jamming case
+            elif row["nic"] < 5 or row["nac_p"] > 9:
+                anomalies.append(row)
+            elif row["nac_p"] == 0:
+                suspect_nac.append(row)
+                
+        return confirmed_jamming, anomalies, suspect_nac
+        
+    except Exception as e:
+        logging.error(f"Error fetching aircraft data: {str(e)}")
+        raise
+
+def create_heatmap(confirmed_jamming: List[Dict], anomalies: List[Dict], suspect_nac: List[Dict]) -> folium.Map:
+    """Create a heatmap with the aircraft data."""
+    # Create a map with OpenStreetMap tiles
+    m = folium.Map(
+        location=[Config.LAT, Config.LON],
+        zoom_start=Config.ZOOM_START,
+        tiles='OpenStreetMap',  # Standard map tiles
+        control_scale=True,
+        attr='© OpenStreetMap contributors'
+    )
+
+    # Add markers for aircraft positions with info
+    for row in confirmed_jamming + anomalies + suspect_nac:
+        # Choose marker color based on jamming status
+        fill_color = "red" if (row["nic"] == 0 and row["nac_p"] == 0) else "black"
+        folium.CircleMarker(
+            location=[row["lat"], row["lon"]],
+            radius=4,  # Small circle
+            color="white",  # White border
+            weight=1,  # Thin border
+            fill=True,
+            fill_color=fill_color,  # Red for confirmed jamming, black for others
+            fill_opacity=0.7,  # Mostly opaque
+            popup=f"Flight: {row.get('flight', 'Unknown')}<br>NIC: {row['nic']}<br>NAC: {row['nac_p']}"  # Show flight info
+        ).add_to(m)
+
+        # Create heatmap if enough data points
+    # All cases contribute equally since GPS jamming affects wide areas
+    all_coords = (
+        [[row["lat"], row["lon"]] for row in confirmed_jamming] +
+        [[row["lat"], row["lon"]] for row in anomalies] +
+        [[row["lat"], row["lon"]] for row in suspect_nac]
+    )
+    anomaly_coords = np.array(all_coords)
+    if len(anomaly_coords) > 0:
+        # Convert km to degrees (approximately)
+        deg_per_km = 1/111  # 1 degree ≈ 111 km
+        
+        # Create lower-resolution grid for more uniform appearance
+        grid_points = 50  # Reduced resolution
+        
+        # Calculate grid extent based on actual data points
+        lat_min, lat_max = anomaly_coords[:, 0].min(), anomaly_coords[:, 0].max()
+        lon_min, lon_max = anomaly_coords[:, 1].min(), anomaly_coords[:, 1].max()
+        
+        # Add buffer based on heatmap radius
+        buffer_deg = Config.HEATMAP_RADIUS_KM * deg_per_km
+        lat_vals = np.linspace(lat_min - buffer_deg, lat_max + buffer_deg, grid_points)
+        lon_vals = np.linspace(lon_min - buffer_deg, lon_max + buffer_deg, grid_points)
+        grid_lat, grid_lon = np.meshgrid(lat_vals, lon_vals)
+        grid_coords = np.vstack([grid_lat.ravel(), grid_lon.ravel()])
+
+        # Create uniform jamming areas
+        kde_vals = np.zeros(grid_coords.shape[1])
+        
+        # Calculate base jamming area for each aircraft
+        for coord in anomaly_coords:
+            dists = haversine(coord[0], coord[1], grid_coords[0], grid_coords[1])
+            
+            # Create a uniform area with soft edges
+            mask = dists <= Config.HEATMAP_RADIUS_KM
+            kde_vals[mask] += 1.0  # Simple uniform intensity        # Normalize values
+        if kde_vals.max() > 0:
+            kde_vals = (kde_vals - kde_vals.min()) / (kde_vals.max() - kde_vals.min())
+        
+        # Apply threshold to remove low-intensity areas
+        threshold = np.percentile(kde_vals[mask], 10)  # Lower threshold to show more data
+        kde_vals[kde_vals < threshold] = 0
+        
+        # For overlapping areas, we just want to know if there's jamming or not
+        kde_vals = np.where(kde_vals > 0, 1.0, 0)
+        
+        # Create point data for heatmap
+        heat_data = []
+        for i in range(len(grid_coords[0])):
+            if kde_vals[i] > 0:  # Any jamming effect
+                heat_data.append([
+                    float(grid_coords[0][i]),
+                    float(grid_coords[1][i]),
+                    1.0  # Same intensity regardless of overlap
+                ])
+        
+        # Use weight parameter to keep size constant at all zoom levels
+        weight = 2 * Config.HEATMAP_RADIUS_KM  # Double the radius to get diameter
+
+        HeatMap(
+            heat_data,
+            min_opacity=0.08,    # Very low opacity for better map visibility
+            max_opacity=0.08,    # Same as min for uniform appearance
+            radius=45,          # Keep radius for uniform coverage
+            blur=15,           # Keep blur for smooth appearance
+            gradient={
+                0.0: 'rgba(0,0,0,0)',          # Transparent for no activity
+                0.3: 'rgba(255,0,0,0.08)',     # Very light red
+                0.5: 'rgba(255,0,0,0.08)',     # Keep same light color
+                0.7: 'rgba(255,0,0,0.08)',     # Keep same light color
+                0.8: 'rgba(255,0,0,0.08)',     # Keep same light color
+                1.0: 'rgba(255,0,0,0.08)'      # Keep same light color
+            }
+        ).add_to(m)
+
+    return m
+
+def save_map_as_png(m: folium.Map) -> None:
+    """Save the map as PNG using Selenium with exact dimensions required by imgkap."""
+    try:
+        # Inject custom CSS to ensure map fills the viewport exactly
+        custom_css = """
+        <style>
+        body { margin: 0; padding: 0; }
+        #map { width: 100% !important; height: 100% !important; }
+        .leaflet-control-attribution { display: none; }
+        </style>
+        """
+        
+        # Save the map as HTML first
+        m.save(Config.MAP_HTML)
+        
+        # Add custom CSS to HTML file
+        with open(Config.MAP_HTML, 'r', encoding='utf-8') as file:
+            content = file.read()
+        content = content.replace('</head>', f'{custom_css}</head>')
+        with open(Config.MAP_HTML, 'w', encoding='utf-8') as file:
+            file.write(content)
+            
+        logging.info(f"Map saved: {Config.MAP_HTML}")
+
+        # Convert to PNG using Selenium with exact dimensions
+        chrome_options = Options()
+        chrome_options.add_argument("--headless")
+        chrome_options.add_argument(f"--window-size={Config.WIDTH_PX},{Config.HEIGHT_PX}")
+        chrome_options.add_argument("--hide-scrollbars")
+        chrome_options.add_argument("--force-device-scale-factor=1")
+        chrome_options.add_argument("--disable-gpu")
+        
+        driver = webdriver.Chrome(options=chrome_options)
+        driver.get("file://" + os.path.abspath(Config.MAP_HTML))
+        
+        # Wait for map to render and set viewport size
+        time.sleep(5)
+        driver.set_window_size(Config.WIDTH_PX, Config.HEIGHT_PX)
+        
+        # Take screenshot
+        png_data = driver.get_screenshot_as_png()
+        driver.quit()
+        
+        # Convert to PIL Image
+        img = Image.open(io.BytesIO(png_data))
+        img = img.convert('RGB')
+        # Crop to remove any potential browser margins
+        # and resize to exact dimensions required by imgkap
+        img_width, img_height = img.size
+        
+        # Calculate crop box to center the image
+        left = (img_width - Config.IMGKAP_WIDTH) // 2
+        top = (img_height - Config.IMGKAP_HEIGHT) // 2
+        right = left + Config.IMGKAP_WIDTH
+        bottom = top + Config.IMGKAP_HEIGHT
+        
+        # Crop and ensure exact dimensions
+        img = img.crop((left, top, right, bottom))
+        
+        # Verify dimensions
+        final_width, final_height = img.size
+        if final_width != Config.IMGKAP_WIDTH or final_height != Config.IMGKAP_HEIGHT:
+            logging.warning(f"Image dimensions ({final_width}x{final_height}) don't match required dimensions ({Config.IMGKAP_WIDTH}x{Config.IMGKAP_HEIGHT})")
+            # Force resize if dimensions are not exact
+            img = img.resize((Config.IMGKAP_WIDTH, Config.IMGKAP_HEIGHT), Image.LANCZOS)
+        
+        # Save with high quality
+        img.save(Config.MAP_PNG, 'PNG', optimize=True, quality=95)
+        logging.info(f"Screenshot saved: {Config.MAP_PNG} with dimensions {Config.IMGKAP_WIDTH}x{Config.IMGKAP_HEIGHT}")
+    
+    except Exception as e:
+        logging.error(f"Error saving map as PNG: {str(e)}")
+        raise
+
+def create_world_file() -> None:
+    """Create the world file for georeferencing."""
+    try:
+        deg_per_px_lat = 6 / Config.HEIGHT_PX
+        deg_per_px_lon = 12 / Config.WIDTH_PX
+        top_left_lat = Config.LAT + 3
+        top_left_lon = Config.LON - 6
+
+        with open(Config.WORLD_FILE, "w") as f:
+            f.write(f"{deg_per_px_lon:.8f}\n")  # x-scale: degrees per pixel
+            f.write("0.0\n")                     # rotation about y-axis
+            f.write("0.0\n")                     # rotation about x-axis
+            f.write(f"-{deg_per_px_lat:.8f}\n") # y-scale: degrees per pixel (negative = north-up)
+            f.write(f"{top_left_lon:.8f}\n")    # x-coordinate of center of upper left pixel
+            f.write(f"{top_left_lat:.8f}\n")    # y-coordinate of center of upper left pixel
+
+        logging.info(f"World file written: {Config.WORLD_FILE}")
+        logging.info("[NEXT STEP] Run: imgkap jammer_map.png to generate .KAP chart.")
+    
+    except Exception as e:
+        logging.error(f"Error creating world file: {str(e)}")
+        raise
+
+def create_kap_file() -> None:
+    """Create KAP file using imgkap."""
+    try:
+        # Change to the project directory
+        original_dir = os.getcwd()
+        os.chdir(Config.PROJECT_DIR)
+        
+        # Define the coordinates for the map corners
+        top_lat = Config.LAT + 3      # 57.5168
+        bottom_lat = Config.LAT - 3    # 51.5168
+        left_lon = Config.LON - 6      # 12.5419
+        right_lon = Config.LON + 6     # 24.5419
+
+        # Construct the imgkap command (options must come after coordinates)
+        cmd = (f'.\\imgkap.exe "{os.path.basename(Config.MAP_PNG)}" '
+               f'{top_lat} {left_lon} {bottom_lat} {right_lon} '
+               f'-f -t "GPS Jamming Heatmap" "{os.path.basename(Config.MAP_PNG).replace(".png", ".kap")}"')
+        
+        logging.info(f"Running command: {cmd}")
+        
+        # Execute imgkap command
+        process = os.system(cmd)
+        
+        if process == 0:
+            logging.info("KAP file created successfully")
+        else:
+            logging.error(f"Error creating KAP file, imgkap returned: {process}")
+            
+        # Change back to original directory
+        os.chdir(original_dir)
+            
+    except Exception as e:
+        logging.error(f"Error creating KAP file: {str(e)}")
+        # Make sure we change back to original directory even if there's an error
+        if 'original_dir' in locals():
+            os.chdir(original_dir)
+        raise
+
+def main():
+    """Main execution function."""
+    try:
+        # Fetch and process data
+        confirmed_jamming, anomalies, suspect_nac = fetch_aircraft_data()
+        if not confirmed_jamming and not anomalies and not suspect_nac:
+            logging.info("No jamming or anomalies found.")
+            return
+
+        # Create and save map
+        m = create_heatmap(confirmed_jamming, anomalies, suspect_nac)
+        save_map_as_png(m)
+        
+        # Create world file
+        create_world_file()
+        
+        # Create KAP file
+        create_kap_file()
+
+    except Exception as e:
+        logging.error(f"Error in main execution: {str(e)}")
+        raise
+
+if __name__ == "__main__":
+    main()

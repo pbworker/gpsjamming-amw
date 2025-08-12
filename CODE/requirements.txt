@@ -1,0 +1,8 @@
+streamlit
+pandas
+ntplib
+geocoder
+streamlit-autorefresh
+numpy
+plotly
+geopy

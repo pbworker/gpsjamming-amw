@@ -1,0 +1,2 @@
+timestamp,latitude,longitude,altitude,hdop,satellites,fix_quality,jamming_status
+2025-07-02T06:48:13,54.45876666666667,18.427878333333332,169.8,0.52,29,2,possible jamming

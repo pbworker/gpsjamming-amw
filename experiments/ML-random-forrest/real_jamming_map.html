@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_455c10f73b77c8c01851bda2e6005e53 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_455c10f73b77c8c01851bda2e6005e53" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_455c10f73b77c8c01851bda2e6005e53 = L.map(
+                "map_455c10f73b77c8c01851bda2e6005e53",
+                {
+                    center: [54.5168, 18.5419],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 7,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_ca33699649bc78a78e3f8f1348530cc2 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_ca33699649bc78a78e3f8f1348530cc2.addTo(map_455c10f73b77c8c01851bda2e6005e53);
+        
+    
+            var marker_cluster_752011f32ede50bea5a2489d9b0cbda0 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_d30b0f1076d36fbb962801e4e7c83f76 = L.marker(
+                [53.44519, 16.163871],
+                {
+}
+            ).addTo(marker_cluster_752011f32ede50bea5a2489d9b0cbda0);
+        
+    
+            var icon_a0edfba6fb8db932f23081e23df59775 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2102ecd690e097093c07feb7a3fa375a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fcaef93e8be8d6be4381f7bc7c6b14c9 = $(`<div id="html_fcaef93e8be8d6be4381f7bc7c6b14c9" style="width: 100.0%; height: 100.0%;">Flight: NOZ1576 <br>NIC: 7<br>NACp: 9<br>Prediction: Normal</div>`)[0];
+                popup_2102ecd690e097093c07feb7a3fa375a.setContent(html_fcaef93e8be8d6be4381f7bc7c6b14c9);
+            
+        
+
+        marker_d30b0f1076d36fbb962801e4e7c83f76.bindPopup(popup_2102ecd690e097093c07feb7a3fa375a)
+        ;
+
+        
+    
+    
+                marker_d30b0f1076d36fbb962801e4e7c83f76.setIcon(icon_a0edfba6fb8db932f23081e23df59775);
+            
+    
+            var marker_e604740c74aa7876f8d75a8c05a4fef3 = L.marker(
+                [53.059158, 16.427002],
+                {
+}
+            ).addTo(marker_cluster_752011f32ede50bea5a2489d9b0cbda0);
+        
+    
+            var icon_5617c35ab6b7141fced5f82fbfa5c1d9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_281bff976734b77678a83b5a39a03bff = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ab058ca404522a3b837376d925504dd8 = $(`<div id="html_ab058ca404522a3b837376d925504dd8" style="width: 100.0%; height: 100.0%;">Flight: RYR15NG <br>NIC: 8<br>NACp: 8<br>Prediction: Normal</div>`)[0];
+                popup_281bff976734b77678a83b5a39a03bff.setContent(html_ab058ca404522a3b837376d925504dd8);
+            
+        
+
+        marker_e604740c74aa7876f8d75a8c05a4fef3.bindPopup(popup_281bff976734b77678a83b5a39a03bff)
+        ;
+
+        
+    
+    
+                marker_e604740c74aa7876f8d75a8c05a4fef3.setIcon(icon_5617c35ab6b7141fced5f82fbfa5c1d9);
+            
+    
+            var marker_cab463bc865a7c85f3cebe44f6d6273f = L.marker(
+                [52.672073, 16.941986],
+                {
+}
+            ).addTo(marker_cluster_752011f32ede50bea5a2489d9b0cbda0);
+        
+    
+            var icon_75d0d766690a7d30c606ada74c1085d9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f394812c7f5b5dd8197cda790f377aaa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8cd6f48c5a71ae3984a09f576792261f = $(`<div id="html_8cd6f48c5a71ae3984a09f576792261f" style="width: 100.0%; height: 100.0%;">Flight: SPUTF   <br>NIC: 9<br>NACp: 10<br>Prediction: Jamming</div>`)[0];
+                popup_f394812c7f5b5dd8197cda790f377aaa.setContent(html_8cd6f48c5a71ae3984a09f576792261f);
+            
+        
+
+        marker_cab463bc865a7c85f3cebe44f6d6273f.bindPopup(popup_f394812c7f5b5dd8197cda790f377aaa)
+        ;
+
+        
+    
+    
+                marker_cab463bc865a7c85f3cebe44f6d6273f.setIcon(icon_75d0d766690a7d30c606ada74c1085d9);
+            
+    
+            var marker_4012b94e3083ca661719f54b5f21c138 = L.marker(
+                [52.745911, 17.581024],
+                {
+}
+            ).addTo(marker_cluster_752011f32ede50bea5a2489d9b0cbda0);
+        
+    
+            var icon_fba63eaf2ec163421fcdeaae7517dadb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1e1748a4472278c4ab1bf85dc6260668 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1eeaacd358f36ae3aae38beaf292764a = $(`<div id="html_1eeaacd358f36ae3aae38beaf292764a" style="width: 100.0%; height: 100.0%;">Flight: SPWMM   <br>NIC: 9<br>NACp: 10<br>Prediction: Jamming</div>`)[0];
+                popup_1e1748a4472278c4ab1bf85dc6260668.setContent(html_1eeaacd358f36ae3aae38beaf292764a);
+            
+        
+
+        marker_4012b94e3083ca661719f54b5f21c138.bindPopup(popup_1e1748a4472278c4ab1bf85dc6260668)
+        ;
+
+        
+    
+    
+                marker_4012b94e3083ca661719f54b5f21c138.setIcon(icon_fba63eaf2ec163421fcdeaae7517dadb);
+            
+    
+            var marker_ab941e0482262788ba71f55d53ee3e9a = L.marker(
+                [54.534473, 16.157567],
+                {
+}
+            ).addTo(marker_cluster_752011f32ede50bea5a2489d9b0cbda0);
+        
+    
+            var icon_43bdf4430340bc5ca1712e0207108594 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_eaf14e9d5ee81be96911167e8a73a05b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_405b5fcbbc1567ac3aa17df1db1b22c1 = $(`<div id="html_405b5fcbbc1567ac3aa17df1db1b22c1" style="width: 100.0%; height: 100.0%;">Flight: LOT461  <br>NIC: 0<br>NACp: 0<br>Status: No NIC/NAC data</div>`)[0];
+                popup_eaf14e9d5ee81be96911167e8a73a05b.setContent(html_405b5fcbbc1567ac3aa17df1db1b22c1);
+            
+        
+
+        marker_ab941e0482262788ba71f55d53ee3e9a.bindPopup(popup_eaf14e9d5ee81be96911167e8a73a05b)
+        ;
+
+        
+    
+    
+                marker_ab941e0482262788ba71f55d53ee3e9a.setIcon(icon_43bdf4430340bc5ca1712e0207108594);
+            
+    
+            var marker_eac33d6a004cb8a209218d973f2b35d1 = L.marker(
+                [53.748665, 16.165678],
+                {
+}
+            ).addTo(marker_cluster_752011f32ede50bea5a2489d9b0cbda0);
+        
+    
+            var icon_8ab246ab004f59b49807ff11d72977e9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d1c855209aea282597f8cb96d5b35e60 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cb5d5e52d6a85cf315a82850b2eb575e = $(`<div id="html_cb5d5e52d6a85cf315a82850b2eb575e" style="width: 100.0%; height: 100.0%;">Flight: CAI26MK <br>NIC: 0<br>NACp: 0<br>Status: No NIC/NAC data</div>`)[0];
+                popup_d1c855209aea282597f8cb96d5b35e60.setContent(html_cb5d5e52d6a85cf315a82850b2eb575e);
+            
+        
+
+        marker_eac33d6a004cb8a209218d973f2b35d1.bindPopup(popup_d1c855209aea282597f8cb96d5b35e60)
+        ;
+
+        
+    
+    
+                marker_eac33d6a004cb8a209218d973f2b35d1.setIcon(icon_8ab246ab004f59b49807ff11d72977e9);
+            
+    
+            var marker_81bc9e1399bf435e9f794fb0434addf5 = L.marker(
+                [55.076959, 17.128358],
+                {
+}
+            ).addTo(marker_cluster_752011f32ede50bea5a2489d9b0cbda0);
+        
+    
+            var icon_1e757b40e5df67d6c4e96866aa5a7f0e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f86d285d01b99a2b7e6cb938efa02faf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_306bf5d4bf3a5e5377c5bba953992a6a = $(`<div id="html_306bf5d4bf3a5e5377c5bba953992a6a" style="width: 100.0%; height: 100.0%;">Flight: LOT6PU  <br>NIC: 0<br>NACp: 0<br>Status: No NIC/NAC data</div>`)[0];
+                popup_f86d285d01b99a2b7e6cb938efa02faf.setContent(html_306bf5d4bf3a5e5377c5bba953992a6a);
+            
+        
+
+        marker_81bc9e1399bf435e9f794fb0434addf5.bindPopup(popup_f86d285d01b99a2b7e6cb938efa02faf)
+        ;
+
+        
+    
+    
+                marker_81bc9e1399bf435e9f794fb0434addf5.setIcon(icon_1e757b40e5df67d6c4e96866aa5a7f0e);
+            
+    
+            var marker_a3a52cffbb8c55e74b7d749239c9fed6 = L.marker(
+                [56.026272, 17.449042],
+                {
+}
+            ).addTo(marker_cluster_752011f32ede50bea5a2489d9b0cbda0);
+        
+    
+            var icon_c1851860363f1acdb4d9b59e9ccff931 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_943c6d7564723e071acf41142a0ef159 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f42bb0cb595aa60b06e2fef83eef307e = $(`<div id="html_f42bb0cb595aa60b06e2fef83eef307e" style="width: 100.0%; height: 100.0%;">Flight: PGT8QA  <br>NIC: 0<br>NACp: 0<br>Status: No NIC/NAC data</div>`)[0];
+                popup_943c6d7564723e071acf41142a0ef159.setContent(html_f42bb0cb595aa60b06e2fef83eef307e);
+            
+        
+
+        marker_a3a52cffbb8c55e74b7d749239c9fed6.bindPopup(popup_943c6d7564723e071acf41142a0ef159)
+        ;
+
+        
+    
+    
+                marker_a3a52cffbb8c55e74b7d749239c9fed6.setIcon(icon_c1851860363f1acdb4d9b59e9ccff931);
+            
+    
+            var marker_29ca2b4fd96f58dbb4d69d8b0c0f47b9 = L.marker(
+                [54.183263, 17.654842],
+                {
+}
+            ).addTo(marker_cluster_752011f32ede50bea5a2489d9b0cbda0);
+        
+    
+            var icon_7268034f4290defe9e78ff64d72c6637 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4bf2bc3b014b84187244080baecd7ace = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a9c4a78206c2088f9ab423d41dc3d4a6 = $(`<div id="html_a9c4a78206c2088f9ab423d41dc3d4a6" style="width: 100.0%; height: 100.0%;">Flight: WZZ6096 <br>NIC: 0<br>NACp: 0<br>Status: No NIC/NAC data</div>`)[0];
+                popup_4bf2bc3b014b84187244080baecd7ace.setContent(html_a9c4a78206c2088f9ab423d41dc3d4a6);
+            
+        
+
+        marker_29ca2b4fd96f58dbb4d69d8b0c0f47b9.bindPopup(popup_4bf2bc3b014b84187244080baecd7ace)
+        ;
+
+        
+    
+    
+                marker_29ca2b4fd96f58dbb4d69d8b0c0f47b9.setIcon(icon_7268034f4290defe9e78ff64d72c6637);
+            
+    
+            var marker_5fbd7d4abd61bffb09f0ec071de3be3a = L.marker(
+                [54.869465, 18.111114],
+                {
+}
+            ).addTo(marker_cluster_752011f32ede50bea5a2489d9b0cbda0);
+        
+    
+            var icon_593fe96c50804d8313b20487258f5a25 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8c1c5f70968839771c8bff7803369edd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2f548f1836f5efd1b6a95f33127fde13 = $(`<div id="html_2f548f1836f5efd1b6a95f33127fde13" style="width: 100.0%; height: 100.0%;">Flight: LOT4CE  <br>NIC: 0<br>NACp: 0<br>Status: No NIC/NAC data</div>`)[0];
+                popup_8c1c5f70968839771c8bff7803369edd.setContent(html_2f548f1836f5efd1b6a95f33127fde13);
+            
+        
+
+        marker_5fbd7d4abd61bffb09f0ec071de3be3a.bindPopup(popup_8c1c5f70968839771c8bff7803369edd)
+        ;
+
+        
+    
+    
+                marker_5fbd7d4abd61bffb09f0ec071de3be3a.setIcon(icon_593fe96c50804d8313b20487258f5a25);
+            
+    
+            var marker_e4c97393f25df198e99c164c8243ad2d = L.marker(
+                [54.219358, 18.240348],
+                {
+}
+            ).addTo(marker_cluster_752011f32ede50bea5a2489d9b0cbda0);
+        
+    
+            var icon_244f95befd91ce35fde3f8cd8af592d0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_edbada4abd12b724d028338863806c09 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_59cffea63c4af32a731a0c7931529456 = $(`<div id="html_59cffea63c4af32a731a0c7931529456" style="width: 100.0%; height: 100.0%;">Flight: VKG1434 <br>NIC: 0<br>NACp: 0<br>Status: No NIC/NAC data</div>`)[0];
+                popup_edbada4abd12b724d028338863806c09.setContent(html_59cffea63c4af32a731a0c7931529456);
+            
+        
+
+        marker_e4c97393f25df198e99c164c8243ad2d.bindPopup(popup_edbada4abd12b724d028338863806c09)
+        ;
+
+        
+    
+    
+                marker_e4c97393f25df198e99c164c8243ad2d.setIcon(icon_244f95befd91ce35fde3f8cd8af592d0);
+            
+    
+            var marker_eb629af17e09162b26acb22e771a8d1c = L.marker(
+                [54.132725, 18.540667],
+                {
+}
+            ).addTo(marker_cluster_752011f32ede50bea5a2489d9b0cbda0);
+        
+    
+            var icon_6293deb7de98b04e30206ab4a95354bb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7bd481de79ee75e73f57a69e4bc92070 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0534bdbf5e2e9f8a833309bf67cfc410 = $(`<div id="html_0534bdbf5e2e9f8a833309bf67cfc410" style="width: 100.0%; height: 100.0%;">Flight: SEU562  <br>NIC: 0<br>NACp: 0<br>Status: No NIC/NAC data</div>`)[0];
+                popup_7bd481de79ee75e73f57a69e4bc92070.setContent(html_0534bdbf5e2e9f8a833309bf67cfc410);
+            
+        
+
+        marker_eb629af17e09162b26acb22e771a8d1c.bindPopup(popup_7bd481de79ee75e73f57a69e4bc92070)
+        ;
+
+        
+    
+    
+                marker_eb629af17e09162b26acb22e771a8d1c.setIcon(icon_6293deb7de98b04e30206ab4a95354bb);
+            
+    
+            var marker_e563b54b3f921e0ac3b8abd9f93f6e27 = L.marker(
+                [54.500047, 18.547407],
+                {
+}
+            ).addTo(marker_cluster_752011f32ede50bea5a2489d9b0cbda0);
+        
+    
+            var icon_b9b48edf34eafad4777ff12113eaa1ec = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ed31af2a86b6d04bdf8f05f45f54a8f2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c89e60ff8f55d27b2d6eb53f453e85a4 = $(`<div id="html_c89e60ff8f55d27b2d6eb53f453e85a4" style="width: 100.0%; height: 100.0%;">Flight: CAO3139 <br>NIC: 0<br>NACp: 0<br>Status: No NIC/NAC data</div>`)[0];
+                popup_ed31af2a86b6d04bdf8f05f45f54a8f2.setContent(html_c89e60ff8f55d27b2d6eb53f453e85a4);
+            
+        
+
+        marker_e563b54b3f921e0ac3b8abd9f93f6e27.bindPopup(popup_ed31af2a86b6d04bdf8f05f45f54a8f2)
+        ;
+
+        
+    
+    
+                marker_e563b54b3f921e0ac3b8abd9f93f6e27.setIcon(icon_b9b48edf34eafad4777ff12113eaa1ec);
+            
+    
+            var marker_2a1587c156ca24de9326b211780a88cc = L.marker(
+                [53.682479, 19.420642],
+                {
+}
+            ).addTo(marker_cluster_752011f32ede50bea5a2489d9b0cbda0);
+        
+    
+            var icon_366560bfd0ee43e83d017011cdffc42d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3836857b9dd35490d53e58ebf593db70 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6399a8be934afe31e1b4015186d59b42 = $(`<div id="html_6399a8be934afe31e1b4015186d59b42" style="width: 100.0%; height: 100.0%;">Flight: CAO3160 <br>NIC: 0<br>NACp: 0<br>Status: No NIC/NAC data</div>`)[0];
+                popup_3836857b9dd35490d53e58ebf593db70.setContent(html_6399a8be934afe31e1b4015186d59b42);
+            
+        
+
+        marker_2a1587c156ca24de9326b211780a88cc.bindPopup(popup_3836857b9dd35490d53e58ebf593db70)
+        ;
+
+        
+    
+    
+                marker_2a1587c156ca24de9326b211780a88cc.setIcon(icon_366560bfd0ee43e83d017011cdffc42d);
+            
+    
+            var marker_489a21866cf4fe3b60dff53be2fb29e7 = L.marker(
+                [52.70966, 19.42542],
+                {
+}
+            ).addTo(marker_cluster_752011f32ede50bea5a2489d9b0cbda0);
+        
+    
+            var icon_26b7d036006ba2fea7c119e05faa5478 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9bf7818922d6443f6657669b7119b2b8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6b2fec4bc43ee382e90e3aed06742dc3 = $(`<div id="html_6b2fec4bc43ee382e90e3aed06742dc3" style="width: 100.0%; height: 100.0%;">Flight: RYR79PR <br>NIC: 0<br>NACp: 0<br>Status: No NIC/NAC data</div>`)[0];
+                popup_9bf7818922d6443f6657669b7119b2b8.setContent(html_6b2fec4bc43ee382e90e3aed06742dc3);
+            
+        
+
+        marker_489a21866cf4fe3b60dff53be2fb29e7.bindPopup(popup_9bf7818922d6443f6657669b7119b2b8)
+        ;
+
+        
+    
+    
+                marker_489a21866cf4fe3b60dff53be2fb29e7.setIcon(icon_26b7d036006ba2fea7c119e05faa5478);
+            
+    
+            marker_cluster_752011f32ede50bea5a2489d9b0cbda0.addTo(map_455c10f73b77c8c01851bda2e6005e53);
+        
+</script>
+</html>
